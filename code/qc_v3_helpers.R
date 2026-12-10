@@ -399,3 +399,32 @@ qc_rrna_lollipop_plot <- function(dt, title = "rRNA sites, 45S precursor") {
     theme_minimal(base_size = 12) +
     theme(legend.position = "top")
 }
+
+#' Depth-bin histogram (faceted by sample) -- is a small called-site count a
+#' coverage/power issue (most positions sit just under the depth threshold)
+#' or a coverage-desert issue (most positions have literally zero reads,
+#' pointing to uneven capture rather than simply "not enough total
+#' sequencing")? `dt` needs a `sample` and a `depth` column (one row per
+#' position x sample, zeros included) -- see
+#' 2.qc/precompute_mirna_hairpin_depth.py for how the miRNA version is built.
+qc_depth_histogram <- function(dt, title, min_depth = 10) {
+  bin_levels <- c("0", "1-9", "10-49", "50-99", "100-499", "500-999", "1000+")
+  dt <- copy(dt)
+  dt[, depth_bin := cut(depth, breaks = c(-1, 0, 9, 49, 99, 499, 999, Inf), labels = bin_levels)]
+
+  summary_dt <- dt[, .N, by = .(sample, depth_bin)]
+  summary_dt[, pct := N / sum(N) * 100, by = sample]
+  summary_dt[, testable := !depth_bin %in% c("0", "1-9")]
+
+  ggplot(summary_dt, aes(x = depth_bin, y = N, fill = testable)) +
+    geom_col() +
+    geom_text(aes(label = sprintf("%.0f%%", pct)), vjust = -0.3, size = 3) +
+    facet_wrap(~sample, ncol = 1) +
+    scale_y_continuous(trans = "log1p", breaks = c(0, 10, 100, 1000, 3000)) +
+    scale_fill_manual(values = c("TRUE" = "#31a354", "FALSE" = "grey60"), guide = "none") +
+    labs(
+      x = "Depth bin", y = "Number of positions (log scale)", title = title,
+      caption = sprintf("Green = depth>=%d (testable); grey = below the reliability threshold", min_depth)
+    ) +
+    theme_minimal(base_size = 12)
+}

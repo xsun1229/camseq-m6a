@@ -20,9 +20,11 @@ editor_options:
 * [QC -- round 3, from Jiahao (v3 pipeline)](https://xsun1229.github.io/camseq-m6a/QC_round3_JL_v3.html)
 * [QC -- round 4, from Jiahao (v3 pipeline)](https://xsun1229.github.io/camseq-m6a/QC_round4_JL_v3.html)
 * [QC -- round 5, from Jiahao (v3 pipeline)](https://xsun1229.github.io/camseq-m6a/QC_round5_JL_v3.html)
+* [QC -- round 6, from Jiahao (v3 pipeline, per-sample runs)](https://xsun1229.github.io/camseq-m6a/QC_round6_JL_v3.html)
 * [Comparing round 5 sites (per sample) with published m6A databases (v3 pipeline)](https://xsun1229.github.io/camseq-m6a/compare_round5_otherm6adb.html)
 * [Round 5: m6A sites in miRNA loci (pre-miRNA hairpin + mature 5p/3p, per sample)](https://xsun1229.github.io/camseq-m6a/round5_mirna_sites.html)
 * [Background conversion rate (Bg) across all rounds -- outlier samples and possible causes](https://xsun1229.github.io/camseq-m6a/background_rate_summary.html)
+* [Round 6 spike-in: data quality and background rate (12/10/2026)](https://xsun1229.github.io/camseq-m6a/spikein_round6_JL.html)
 
 
 

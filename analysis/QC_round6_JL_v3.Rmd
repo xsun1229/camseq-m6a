@@ -1,0 +1,198 @@
+---
+title: "Quality Control -- data round 6, from Jiahao (v3 pipeline)"
+author: "XSun"
+date: "2026-12-10"
+output:
+  workflowr::wflow_html:
+    code_folding: hide
+    toc: true
+editor_options:
+  chunk_output_type: console
+---
+
+Round 6 (INLINE library): CD4+ T cells from 13 donors, each sequenced at
+baseline and after stimulation (26 libraries, JLAW01-26). This page covers
+the libraries received so far, one sample at a time; comparisons between
+samples are left for later. Every library also carries the m6A-SAC-seq
+spike-in ladder; see
+[Round 6 spike-in: data quality and background rate](spikein_round6_JL.html).
+
+```{r setup, message=FALSE, warning=FALSE}
+source("/project/xinhe/xsun/website/camseq-m6a/code/qc_v3_helpers.R")
+library(knitr)
+library(kableExtra)
+library(DT)
+
+RD <- "/project/xinhe/xsun/camseq/processed_new/round6_JL"
+# every sample whose pipeline run passed the wrapper's completion checks
+SAMPLES <- sort(basename(dirname(Sys.glob(file.path(RD, "*", ".camseq_complete")))))
+SHEET <- fread("/project/xinhe/xsun/camseq/data/raw_reads/round6_JL/sample_sheet.tsv")[sample %in% SAMPLES]
+setkey(SHEET, sample)
+LABEL <- setNames(sprintf("%s (%s, %s)", SHEET$sample, SHEET$donor,
+                          ifelse(SHEET$condition == "stimulated", "S", "B")), SHEET$sample)
+PVALS <- c("0.05", "0.001")
+RATIOS <- c("0.05", "0.10", "0.20")
+
+# Each sample was run as its own pipeline job, so each has its own call table at the
+# pipeline's default cutoffs (u>=1, depth>=10, ratio>=0.05, p<=0.05). Every stricter cutoff
+# below is a subset of it, so no other input is needed.
+read_calls <- function(reftype) {
+  setNames(lapply(SAMPLES, function(s)
+    fread(file.path(RD, s, "report_sites", "filtered", paste0(reftype, ".tsv.gz")),
+          colClasses = list(character = "chrom"))), SAMPLES)
+}
+calls_genome <- read_calls("genome")
+calls_genes <- read_calls("genes")
+
+# sites called per sample x cutoff, in the shape qc_heatmap_plot() expects
+sweep_counts <- function(calls) {
+  grid <- CJ(p = PVALS, r = RATIOS, sorted = FALSE)
+  out <- rbindlist(lapply(seq_len(nrow(grid)), function(i) {
+    p <- grid$p[i]; r <- grid$r[i]
+    data.table(sample = SAMPLES, p = p, r = r,
+               n_sites = sapply(SAMPLES, function(s)
+                 nrow(qc_sample_passing(calls[[s]], s, as.numeric(r), as.numeric(p)))))
+  }))
+  out[, cutoff := sprintf("p<%s\nr>=%s%%", p, as.numeric(r) * 100)]
+  out[, cutoff := factor(cutoff, levels = unique(cutoff[order(-as.numeric(p), as.numeric(r))]))]
+  out[, sample := factor(LABEL[sample], levels = rev(LABEL[SAMPLES]))]
+  out
+}
+
+# same as qc_motif_table(), but from one table per sample instead of one joint table
+motif_table <- function(calls, r, p, width, top_n = 10) {
+  out <- rbindlist(lapply(SAMPLES, function(s) {
+    sub <- qc_sample_passing(calls[[s]], s, r, p)
+    if (nrow(sub) == 0) return(NULL)
+    data.table(motif = qc_motif_kmer(sub$motif, width))[, .N, by = motif][
+      , `:=`(percentage = N / nrow(sub) * 100, sample = s, total_n = nrow(sub))]
+  }))
+  keep <- out[, .(total_N = sum(N)), by = motif][order(-total_N)][seq_len(min(top_n, .N)), motif]
+  out <- out[motif %in% keep]
+  out[, sample_label := paste0(LABEL[sample], " (n=", format(total_n, big.mark = ","), ")")]
+  out[, sample_label := factor(sample_label, levels = rev(unique(sample_label[match(SAMPLES, sample)])))]
+  out
+}
+
+motif_section <- function(p, r) {
+  lab <- paste0("p<", p, ", methylation>=", as.numeric(r) * 100, "%")
+  print(qc_motif_plot(motif_table(calls_genome, as.numeric(r), as.numeric(p), 5), title = paste0("5-mer, ", lab)))
+  print(qc_motif_plot(motif_table(calls_genome, as.numeric(r), as.numeric(p), 3), title = paste0("3-mer, ", lab)))
+}
+```
+
+# Sample information
+
+```{r}
+kable(SHEET[, .(Sample = sample, Donor = donor, `Cell type` = cell_type, Condition = condition,
+                `NEB index` = sub("NEBNext_Index_", "idx", i7_name), `i7 sequence` = i7_seq, Plate = plate)]) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"), full_width = FALSE)
+```
+
+Labels below: `B` = baseline, `S` = stimulated. Libraries JLAW*k* and
+JLAW*k*+13 come from the same donor.
+
+Each library was run through the pipeline as its own job (rounds 1-5 ran all
+samples of a round in one job), so results are per sample, in
+`processed_new/round6_JL/<sample>/`. The cutoffs below are the pipeline's raw
+p-value cutoffs, kept for comparison with rounds 1-5. For round 6 the main
+call set uses the spike-in background with a multiple-testing correction
+(see the [spike-in page](spikein_round6_JL.html#background-rate-for-the-p-values)).
+
+# MultiQC
+
+[MultiQC report -- round 6, v3 pipeline](https://xsun1229.github.io/camseq-m6a/multiqc_round6_JL_v3.html)
+
+# Read processing summary
+
+```{r message=FALSE, warning=FALSE}
+DT::datatable(
+  qc_read_counts(file.path(RD, SAMPLES)),
+  caption = htmltools::tags$caption(
+    style = "caption-side: left; text-align: left; color:black; font-size:150%;",
+    "Reads at each pipeline stage"
+  ),
+  options = list(pageLength = 15, scrollX = TRUE)
+)
+```
+
+# Site calling QC
+
+Swept over binomial p-value cutoff x methylation-ratio (`Uncon/Depth`) cutoff,
+with the pipeline's other two defaults held fixed (`min_uncon=1`,
+`min_depth=10`), per sample. Motif plots show the top 10 motifs by count for
+both the 5-mer (`motif_flanking=2`, the pipeline's own annotation) and the
+derived +-1nt 3-mer; each motif keeps the same color in every plot.
+
+## Genome sites
+
+Number of called sites across the full cutoff grid:
+
+```{r warning=FALSE, message=FALSE, fig.height=5, fig.width=9}
+qc_heatmap_plot(sweep_counts(calls_genome), "Genome sites called, round 6")
+```
+
+### p < 0.05, methylation ratio >= 5%
+
+```{r warning=FALSE, message=FALSE, fig.height=7, fig.width=8}
+motif_section("0.05", "0.05")
+```
+
+### p < 0.05, methylation ratio >= 10%
+
+```{r warning=FALSE, message=FALSE, fig.height=7, fig.width=8}
+motif_section("0.05", "0.10")
+```
+
+### p < 0.05, methylation ratio >= 20%
+
+```{r warning=FALSE, message=FALSE, fig.height=7, fig.width=8}
+motif_section("0.05", "0.20")
+```
+
+### p < 0.001, methylation ratio >= 5%
+
+```{r warning=FALSE, message=FALSE, fig.height=7, fig.width=8}
+motif_section("0.001", "0.05")
+```
+
+### p < 0.001, methylation ratio >= 10%
+
+```{r warning=FALSE, message=FALSE, fig.height=7, fig.width=8}
+motif_section("0.001", "0.10")
+```
+
+### p < 0.001, methylation ratio >= 20%
+
+```{r warning=FALSE, message=FALSE, fig.height=7, fig.width=8}
+motif_section("0.001", "0.20")
+```
+
+## Genes (rRNA reference) sites
+
+Secondary reference (rRNA depletion target) -- site counts only, across the
+same cutoff grid:
+
+```{r warning=FALSE, message=FALSE, fig.height=5, fig.width=9}
+qc_heatmap_plot(sweep_counts(calls_genes), "Genes (rRNA) sites called, round 6")
+```
+
+### Sites along the 45S precursor rRNA (18S / 5.8S / 28S)
+
+Same plot as round 5: every covered position (depth>=10) along the
+concatenated 45S precursor, colored by whether that sample calls it at the
+pipeline's default cutoffs (green) vs background (grey). The 17 copies of 5S
+rRNA in our "genes" reference are excluded (not part of the 45S precursor).
+Input table: `processed_new/round6_JL/rrna_45S_sites.tsv`, from
+`2.qc/precompute_rrna_sites_persample.py` (rerun it after new samples finish).
+
+```{r warning=FALSE, message=FALSE, fig.height=13, fig.width=12}
+# built by 2.qc/precompute_rrna_sites_persample.py (R's arrow can't read the pipeline's .arrow files)
+rrna_dt <- fread(file.path(RD, "rrna_45S_sites.tsv"))[sample %in% SAMPLES]
+stopifnot("rrna_45S_sites.tsv is missing samples; rerun 2.qc/precompute_rrna_sites_persample.py" =
+            setequal(unique(rrna_dt$sample), SAMPLES))
+rrna_dt[, sample := LABEL[sample]]
+rrna_dt[, sample := factor(sample, levels = LABEL[SAMPLES])]
+qc_rrna_lollipop_plot(rrna_dt, "Round 6: m6A sites on the 45S precursor rRNA") +
+  facet_wrap(~sample, ncol = 3)
+```

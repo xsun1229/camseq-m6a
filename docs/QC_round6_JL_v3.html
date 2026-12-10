@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+<meta name="author" content="XSun" />
+
+<meta name="date" content="2026-12-10" />
+
+<title>Quality Control – data round 6, from Jiahao (v3 pipeline)</title>
+
+<script src="site_libs/header-attrs-2.25/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/cosmo.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<script src="site_libs/navigation-1.1/codefolding.js"></script>
+<link href="site_libs/highlightjs-9.12.0/textmate.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
+<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet" />
+<script src="site_libs/htmlwidgets-1.5.4/htmlwidgets.js"></script>
+<link href="site_libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet" />
+<script src="site_libs/datatables-binding-0.22/datatables.js"></script>
+<link href="site_libs/dt-core-1.11.3/css/jquery.dataTables.min.css" rel="stylesheet" />
+<link href="site_libs/dt-core-1.11.3/css/jquery.dataTables.extra.css" rel="stylesheet" />
+<script src="site_libs/dt-core-1.11.3/js/jquery.dataTables.min.js"></script>
+<link href="site_libs/crosstalk-1.2.0/css/crosstalk.min.css" rel="stylesheet" />
+<script src="site_libs/crosstalk-1.2.0/js/crosstalk.min.js"></script>
+<link href="site_libs/font-awesome-6.4.2/css/all.min.css" rel="stylesheet" />
+<link href="site_libs/font-awesome-6.4.2/css/v4-shims.min.css" rel="stylesheet" />
+
+<link rel="icon" href="https://github.com/workflowr/workflowr-assets/raw/main/img/reproducible.png">
+<!-- Add a small amount of space between sections. -->
+<style type="text/css">
+div.section {
+  padding-top: 12px;
+}
+</style>
+
+
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+<style type="text/css">
+.code-folding-btn { margin-bottom: 4px; }
+</style>
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">camseq-m6a</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li>
+  <a href="about.html">About</a>
+</li>
+<li>
+  <a href="license.html">License</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li>
+  <a href="https://github.com/xsun1229/camseq-m6a">
+    <span class="fab fa-github"></span>
+     
+    Source code
+  </a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+<div class="btn-group pull-right float-right">
+<button type="button" class="btn btn-default btn-xs btn-secondary btn-sm dropdown-toggle" data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span>Code</span> <span class="caret"></span></button>
+<ul class="dropdown-menu dropdown-menu-right" style="min-width: 50px;">
+<li><a id="rmd-show-all-code" href="#">Show All Code</a></li>
+<li><a id="rmd-hide-all-code" href="#">Hide All Code</a></li>
+</ul>
+</div>
+
+
+
+<h1 class="title toc-ignore">Quality Control – data round 6, from Jiahao
+(v3 pipeline)</h1>
+<h4 class="author">XSun</h4>
+<h4 class="date">2026-12-10</h4>
+
+</div>
+
+
+<p>
+<button type="button" class="btn btn-default btn-workflowr btn-workflowr-report" data-toggle="collapse" data-target="#workflowr-report">
+<span class="glyphicon glyphicon-list" aria-hidden="true"></span>
+workflowr <span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span>
+</button>
+</p>
+<div id="workflowr-report" class="collapse">
+<ul class="nav nav-tabs">
+<li class="active">
+<a data-toggle="tab" href="#summary">Summary</a>
+</li>
+<li>
+<a data-toggle="tab" href="#checks"> Checks <span
+class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> </a>
+</li>
+<li>
+<a data-toggle="tab" href="#versions">Past versions</a>
+</li>
+</ul>
+<div class="tab-content">
+<div id="summary" class="tab-pane fade in active">
+<p>
+<strong>Last updated:</strong> 2026-12-10
+</p>
+<p>
+<strong>Checks:</strong> <span
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 5
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> 2
+</p>
+<p>
+<strong>Knit directory:</strong> <code>camseq-m6a/</code> <span
+class="glyphicon glyphicon-question-sign" aria-hidden="true"
+title="This is the local directory in which the code in this file was executed.">
+</span>
+</p>
+<p>
+This reproducible <a href="https://rmarkdown.rstudio.com">R Markdown</a>
+analysis was created with <a
+  href="https://github.com/workflowr/workflowr">workflowr</a> (version
+1.7.0). The <em>Checks</em> tab describes the reproducibility checks
+that were applied when the results were created. The <em>Past
+versions</em> tab lists the development history.
+</p>
+<hr>
+</div>
+<div id="checks" class="tab-pane fade">
+<div id="workflowr-checks" class="panel-group">
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguncommittedchanges">
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> <strong>R Markdown file:</strong> uncommitted
+changes </a>
+</p>
+</div>
+<div id="strongRMarkdownfilestronguncommittedchanges"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>The R Markdown is untracked by Git. To know which version of the R
+Markdown file created these results, you’ll want to first commit it to
+the Git repo. If you’re still working on the analysis, you can ignore
+this warning. When you’re finished, you can run
+<code>wflow_publish</code> to commit the R Markdown file and build the
+HTML.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongEnvironmentstrongempty">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Environment:</strong> empty </a>
+</p>
+</div>
+<div id="strongEnvironmentstrongempty" class="panel-collapse collapse">
+<div class="panel-body">
+<p>Great job! The global environment was empty. Objects defined in the
+global environment can affect the analysis in your R Markdown file in
+unknown ways. For reproduciblity it’s best to always run the code in an
+empty environment.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongSeedstrongcodesetseed20250226code">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Seed:</strong>
+<code>set.seed(20250226)</code> </a>
+</p>
+</div>
+<div id="strongSeedstrongcodesetseed20250226code"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>The command <code>set.seed(20250226)</code> was run prior to running
+the code in the R Markdown file. Setting a seed ensures that any results
+that rely on randomness, e.g. subsampling or permutations, are
+reproducible.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongSessioninformationstrongrecorded">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Session information:</strong>
+recorded </a>
+</p>
+</div>
+<div id="strongSessioninformationstrongrecorded"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>Great job! Recording the operating system, R version, and package
+versions is critical for reproducibility.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongCachestrongnone">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Cache:</strong> none </a>
+</p>
+</div>
+<div id="strongCachestrongnone" class="panel-collapse collapse">
+<div class="panel-body">
+<p>Nice! There were no cached chunks for this analysis, so you can be
+confident that you successfully produced the results during this
+run.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongFilepathsstrongabsolute">
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> <strong>File paths:</strong> absolute </a>
+</p>
+</div>
+<div id="strongFilepathsstrongabsolute" class="panel-collapse collapse">
+<div class="panel-body">
+<p>
+Using absolute paths to the files within your workflowr project makes it
+difficult for you and others to run your code on a different machine.
+Change the absolute path(s) below to the suggested relative path(s) to
+make your code more reproducible.
+</p>
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th style="text-align:left;">
+absolute
+</th>
+<th style="text-align:left;">
+relative
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+/project/xinhe/xsun/website/camseq-m6a/code/qc_v3_helpers.R
+</td>
+<td style="text-align:left;">
+code/qc_v3_helpers.R
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomxsun1229camseqm6atree5de6566590bbc14ff7df27e63cf67ff7940e5b05targetblank5de6566a">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Repository version:</strong>
+<a href="https://github.com/xsun1229/camseq-m6a/tree/5de6566590bbc14ff7df27e63cf67ff7940e5b05" target="_blank">5de6566</a>
+</a>
+</p>
+</div>
+<div
+id="strongRepositoryversionstrongahrefhttpsgithubcomxsun1229camseqm6atree5de6566590bbc14ff7df27e63cf67ff7940e5b05targetblank5de6566a"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>
+Great! You are using Git for version control. Tracking code development
+and connecting the code version to the results is critical for
+reproducibility.
+</p>
+<p>
+The results in this page were generated with repository version
+<a href="https://github.com/xsun1229/camseq-m6a/tree/5de6566590bbc14ff7df27e63cf67ff7940e5b05" target="_blank">5de6566</a>.
+See the <em>Past versions</em> tab to see a history of the changes made
+to the R Markdown and HTML files.
+</p>
+<p>
+Note that you need to be careful to ensure that all relevant files for
+the analysis have been committed to Git prior to generating the results
+(you can use <code>wflow_publish</code> or
+<code>wflow_git_commit</code>). workflowr only checks the R Markdown
+file, but you know if there are other scripts or data files that it
+depends on. Below is the status of the Git repository when the results
+were generated:
+</p>
+<pre><code>
+Ignored files:
+    Ignored:    .Rhistory
+
+Untracked files:
+    Untracked:  analysis/QC_round6_JL_v3.Rmd
+    Untracked:  analysis/spikein_round6_JL.Rmd
+
+Unstaged changes:
+    Modified:   analysis/index.Rmd
+    Modified:   analysis/round5_mirna_sites.Rmd
+    Modified:   code/qc_v3_helpers.R
+
+</code></pre>
+<p>
+Note that any generated files, e.g. HTML, png, CSS, etc., are not
+included in this status report because it is ok for generated content to
+have uncommitted changes.
+</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</div>
+<div id="versions" class="tab-pane fade">
+<p>
+There are no past versions. Publish this analysis with
+<code>wflow_publish()</code> to start tracking its development.
+</p>
+<hr>
+</div>
+</div>
+</div>
+<p>Round 6 (INLINE library): CD4+ T cells from 13 donors, each sequenced
+at baseline and after stimulation (26 libraries, JLAW01-26). This page
+covers the libraries received so far, one sample at a time; comparisons
+between samples are left for later. Every library also carries the
+m6A-SAC-seq spike-in ladder; see <a href="spikein_round6_JL.html">Round
+6 spike-in: data quality and background rate</a>.</p>
+<pre class="r"><code>source(&quot;/project/xinhe/xsun/website/camseq-m6a/code/qc_v3_helpers.R&quot;)
+library(knitr)
+library(kableExtra)
+library(DT)
+
+RD &lt;- &quot;/project/xinhe/xsun/camseq/processed_new/round6_JL&quot;
+# every sample whose pipeline run passed the wrapper&#39;s completion checks
+SAMPLES &lt;- sort(basename(dirname(Sys.glob(file.path(RD, &quot;*&quot;, &quot;.camseq_complete&quot;)))))
+SHEET &lt;- fread(&quot;/project/xinhe/xsun/camseq/data/raw_reads/round6_JL/sample_sheet.tsv&quot;)[sample %in% SAMPLES]
+setkey(SHEET, sample)
+LABEL &lt;- setNames(sprintf(&quot;%s (%s, %s)&quot;, SHEET$sample, SHEET$donor,
+                          ifelse(SHEET$condition == &quot;stimulated&quot;, &quot;S&quot;, &quot;B&quot;)), SHEET$sample)
+PVALS &lt;- c(&quot;0.05&quot;, &quot;0.001&quot;)
+RATIOS &lt;- c(&quot;0.05&quot;, &quot;0.10&quot;, &quot;0.20&quot;)
+
+# Each sample was run as its own pipeline job, so each has its own call table at the
+# pipeline&#39;s default cutoffs (u&gt;=1, depth&gt;=10, ratio&gt;=0.05, p&lt;=0.05). Every stricter cutoff
+# below is a subset of it, so no other input is needed.
+read_calls &lt;- function(reftype) {
+  setNames(lapply(SAMPLES, function(s)
+    fread(file.path(RD, s, &quot;report_sites&quot;, &quot;filtered&quot;, paste0(reftype, &quot;.tsv.gz&quot;)),
+          colClasses = list(character = &quot;chrom&quot;))), SAMPLES)
+}
+calls_genome &lt;- read_calls(&quot;genome&quot;)
+calls_genes &lt;- read_calls(&quot;genes&quot;)
+
+# sites called per sample x cutoff, in the shape qc_heatmap_plot() expects
+sweep_counts &lt;- function(calls) {
+  grid &lt;- CJ(p = PVALS, r = RATIOS, sorted = FALSE)
+  out &lt;- rbindlist(lapply(seq_len(nrow(grid)), function(i) {
+    p &lt;- grid$p[i]; r &lt;- grid$r[i]
+    data.table(sample = SAMPLES, p = p, r = r,
+               n_sites = sapply(SAMPLES, function(s)
+                 nrow(qc_sample_passing(calls[[s]], s, as.numeric(r), as.numeric(p)))))
+  }))
+  out[, cutoff := sprintf(&quot;p&lt;%s\nr&gt;=%s%%&quot;, p, as.numeric(r) * 100)]
+  out[, cutoff := factor(cutoff, levels = unique(cutoff[order(-as.numeric(p), as.numeric(r))]))]
+  out[, sample := factor(LABEL[sample], levels = rev(LABEL[SAMPLES]))]
+  out
+}
+
+# same as qc_motif_table(), but from one table per sample instead of one joint table
+motif_table &lt;- function(calls, r, p, width, top_n = 10) {
+  out &lt;- rbindlist(lapply(SAMPLES, function(s) {
+    sub &lt;- qc_sample_passing(calls[[s]], s, r, p)
+    if (nrow(sub) == 0) return(NULL)
+    data.table(motif = qc_motif_kmer(sub$motif, width))[, .N, by = motif][
+      , `:=`(percentage = N / nrow(sub) * 100, sample = s, total_n = nrow(sub))]
+  }))
+  keep &lt;- out[, .(total_N = sum(N)), by = motif][order(-total_N)][seq_len(min(top_n, .N)), motif]
+  out &lt;- out[motif %in% keep]
+  out[, sample_label := paste0(LABEL[sample], &quot; (n=&quot;, format(total_n, big.mark = &quot;,&quot;), &quot;)&quot;)]
+  out[, sample_label := factor(sample_label, levels = rev(unique(sample_label[match(SAMPLES, sample)])))]
+  out
+}
+
+motif_section &lt;- function(p, r) {
+  lab &lt;- paste0(&quot;p&lt;&quot;, p, &quot;, methylation&gt;=&quot;, as.numeric(r) * 100, &quot;%&quot;)
+  print(qc_motif_plot(motif_table(calls_genome, as.numeric(r), as.numeric(p), 5), title = paste0(&quot;5-mer, &quot;, lab)))
+  print(qc_motif_plot(motif_table(calls_genome, as.numeric(r), as.numeric(p), 3), title = paste0(&quot;3-mer, &quot;, lab)))
+}</code></pre>
+<div id="sample-information" class="section level1">
+<h1>Sample information</h1>
+<pre class="r"><code>kable(SHEET[, .(Sample = sample, Donor = donor, `Cell type` = cell_type, Condition = condition,
+                `NEB index` = sub(&quot;NEBNext_Index_&quot;, &quot;idx&quot;, i7_name), `i7 sequence` = i7_seq, Plate = plate)]) %&gt;%
+  kable_styling(bootstrap_options = c(&quot;striped&quot;, &quot;hover&quot;, &quot;condensed&quot;), full_width = FALSE)</code></pre>
+<table class="table table-striped table-hover table-condensed" style="width: auto !important; margin-left: auto; margin-right: auto;">
+<thead>
+<tr>
+<th style="text-align:left;">
+Sample
+</th>
+<th style="text-align:left;">
+Donor
+</th>
+<th style="text-align:left;">
+Cell type
+</th>
+<th style="text-align:left;">
+Condition
+</th>
+<th style="text-align:left;">
+NEB index
+</th>
+<th style="text-align:left;">
+i7 sequence
+</th>
+<th style="text-align:left;">
+Plate
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+JLAW01
+</td>
+<td style="text-align:left;">
+RIH16
+</td>
+<td style="text-align:left;">
+CD4+ T cell
+</td>
+<td style="text-align:left;">
+baseline
+</td>
+<td style="text-align:left;">
+idx1
+</td>
+<td style="text-align:left;">
+ATCACGAT
+</td>
+<td style="text-align:left;">
+pl1
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+JLAW02
+</td>
+<td style="text-align:left;">
+RIH17
+</td>
+<td style="text-align:left;">
+CD4+ T cell
+</td>
+<td style="text-align:left;">
+baseline
+</td>
+<td style="text-align:left;">
+idx2
+</td>
+<td style="text-align:left;">
+CGATGTAT
+</td>
+<td style="text-align:left;">
+pl1
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+JLAW03
+</td>
+<td style="text-align:left;">
+RIH18
+</td>
+<td style="text-align:left;">
+CD4+ T cell
+</td>
+<td style="text-align:left;">
+baseline
+</td>
+<td style="text-align:left;">
+idx3
+</td>
+<td style="text-align:left;">
+TTAGGCAT
+</td>
+<td style="text-align:left;">
+pl1
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+JLAW04
+</td>
+<td style="text-align:left;">
+RIH19
+</td>
+<td style="text-align:left;">
+CD4+ T cell
+</td>
+<td style="text-align:left;">
+baseline
+</td>
+<td style="text-align:left;">
+idx4
+</td>
+<td style="text-align:left;">
+TGACCAAT
+</td>
+<td style="text-align:left;">
+pl1
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+JLAW05
+</td>
+<td style="text-align:left;">
+RIH20
+</td>
+<td style="text-align:left;">
+CD4+ T cell
+</td>
+<td style="text-align:left;">
+baseline
+</td>
+<td style="text-align:left;">
+idx5
+</td>
+<td style="text-align:left;">
+ACAGTGAT
+</td>
+<td style="text-align:left;">
+pl1
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+JLAW06
+</td>
+<td style="text-align:left;">
+RIH23
+</td>
+<td style="text-align:left;">
+CD4+ T cell
+</td>
+<td style="text-align:left;">
+baseline
+</td>
+<td style="text-align:left;">
+idx6
+</td>
+<td style="text-align:left;">
+GCCAATAT
+</td>
+<td style="text-align:left;">
+pl2
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+JLAW07
+</td>
+<td style="text-align:left;">
+RIH24
+</td>
+<td style="text-align:left;">
+CD4+ T cell
+</td>
+<td style="text-align:left;">
+baseline
+</td>
+<td style="text-align:left;">
+idx7
+</td>
+<td style="text-align:left;">
+CAGATCAT
+</td>
+<td style="text-align:left;">
+pl2
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+JLAW08
+</td>
+<td style="text-align:left;">
+RIH25
+</td>
+<td style="text-align:left;">
+CD4+ T cell
+</td>
+<td style="text-align:left;">
+baseline
+</td>
+<td style="text-align:left;">
+idx8
+</td>
+<td style="text-align:left;">
+ACTTGAAT
+</td>
+<td style="text-align:left;">
+pl2
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+JLAW09
+</td>
+<td style="text-align:left;">
+RIH32
+</td>
+<td style="text-align:left;">
+CD4+ T cell
+</td>
+<td style="text-align:left;">
+baseline
+</td>
+<td style="text-align:left;">
+idx9
+</td>
+<td style="text-align:left;">
+GATCAGAT
+</td>
+<td style="text-align:left;">
+pl2
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+JLAW10
+</td>
+<td style="text-align:left;">
+RIH41
+</td>
+<td style="text-align:left;">
+CD4+ T cell
+</td>
+<td style="text-align:left;">
+baseline
+</td>
+<td style="text-align:left;">
+idx10
+</td>
+<td style="text-align:left;">
+TAGCTTAT
+</td>
+<td style="text-align:left;">
+pl2
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+JLAW11
+</td>
+<td style="text-align:left;">
+RIH43
+</td>
+<td style="text-align:left;">
+CD4+ T cell
+</td>
+<td style="text-align:left;">
+baseline
+</td>
+<td style="text-align:left;">
+idx11
+</td>
+<td style="text-align:left;">
+GGCTACAT
+</td>
+<td style="text-align:left;">
+pl2
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+JLAW12
+</td>
+<td style="text-align:left;">
+RIH44
+</td>
+<td style="text-align:left;">
+CD4+ T cell
+</td>
+<td style="text-align:left;">
+baseline
+</td>
+<td style="text-align:left;">
+idx12
+</td>
+<td style="text-align:left;">
+CTTGTAAT
+</td>
+<td style="text-align:left;">
+pl3
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+JLAW13
+</td>
+<td style="text-align:left;">
+RIH50
+</td>
+<td style="text-align:left;">
+CD4+ T cell
+</td>
+<td style="text-align:left;">
+baseline
+</td>
+<td style="text-align:left;">
+idx15
+</td>
+<td style="text-align:left;">
+ATGTCAGA
+</td>
+<td style="text-align:left;">
+pl3
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+JLAW14
+</td>
+<td style="text-align:left;">
+RIH16
+</td>
+<td style="text-align:left;">
+CD4+ T cell
+</td>
+<td style="text-align:left;">
+stimulated
+</td>
+<td style="text-align:left;">
+idx16
+</td>
+<td style="text-align:left;">
+CCGTCCGC
+</td>
+<td style="text-align:left;">
+pl3
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+JLAW15
+</td>
+<td style="text-align:left;">
+RIH17
+</td>
+<td style="text-align:left;">
+CD4+ T cell
+</td>
+<td style="text-align:left;">
+stimulated
+</td>
+<td style="text-align:left;">
+idx17
+</td>
+<td style="text-align:left;">
+GTAGAGAT
+</td>
+<td style="text-align:left;">
+pl3
+</td>
+</tr>
+</tbody>
+</table>
+<p>Labels below: <code>B</code> = baseline, <code>S</code> = stimulated.
+Libraries JLAW<em>k</em> and JLAW<em>k</em>+13 come from the same
+donor.</p>
+<p>Each library was run through the pipeline as its own job (rounds 1-5
+ran all samples of a round in one job), so results are per sample, in
+<code>processed_new/round6_JL/&lt;sample&gt;/</code>. The cutoffs below
+are the pipeline’s raw p-value cutoffs, kept for comparison with rounds
+1-5. For round 6 the main call set uses the spike-in background with a
+multiple-testing correction (see the <a
+href="spikein_round6_JL.html#background-rate-for-the-p-values">spike-in
+page</a>).</p>
+</div>
+<div id="multiqc" class="section level1">
+<h1>MultiQC</h1>
+<p><a
+href="https://xsun1229.github.io/camseq-m6a/multiqc_round6_JL_v3.html">MultiQC
+report – round 6, v3 pipeline</a></p>
+</div>
+<div id="read-processing-summary" class="section level1">
+<h1>Read processing summary</h1>
+<pre class="r"><code>DT::datatable(
+  qc_read_counts(file.path(RD, SAMPLES)),
+  caption = htmltools::tags$caption(
+    style = &quot;caption-side: left; text-align: left; color:black; font-size:150%;&quot;,
+    &quot;Reads at each pipeline stage&quot;
+  ),
+  options = list(pageLength = 15, scrollX = TRUE)
+)</code></pre>
+<div id="htmlwidget-72df6e256503a04e505c" style="width:100%;height:auto;" class="datatables html-widget"></div>
+<script type="application/json" data-for="htmlwidget-72df6e256503a04e505c">{"x":{"filter":"none","vertical":false,"caption":"<caption style=\"caption-side: left; text-align: left; color:black; font-size:150%;\">Reads at each pipeline stage<\/caption>","data":[["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15"],["JLAW01","JLAW02","JLAW03","JLAW04","JLAW05","JLAW06","JLAW07","JLAW08","JLAW09","JLAW10","JLAW11","JLAW12","JLAW13","JLAW14","JLAW15"],[97791716,109405005,104530197,115123163,97723201,133850243,139064201,127206838,128201588,141848527,127052419,126091753,135420014,126573121,132107896],[91624640,104162514,98565138,93149802,91598909,129610257,132203403,119642094,125159104,139161781,123298375,122145596,129296851,121637785,123612837],[16481265,19222658,18319556,17049634,16584129,23717556,25435897,23354358,24386427,26562413,24822686,23605720,23988642,23840400,22172244],[9344557,12081443,12841372,10429061,11579479,13599109,19506006,16239156,13935132,14573941,10951899,14169583,17892855,11676890,17424457],[65798818,72858413,67404210,65671107,63435301,92293592,87261500,80048580,86837545,98025427,87523790,84370293,87415354,86120495,84016136],[7797048,10343330,11026883,7396300,9731558,10721172,12935070,10811131,10484941,10917935,8112954,11129808,13918691,9495898,13043685],[56047512,63935066,59224926,47471539,54418878,74145298,58349051,54556274,66517918,74991013,65778383,68005933,70503752,71579521,65360191]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th> <\/th>\n      <th>Sample<\/th>\n      <th>Raw_Reads<\/th>\n      <th>Clean_Reads<\/th>\n      <th>Unmap_Reads<\/th>\n      <th>Mapped_Genes_Reads<\/th>\n      <th>Mapped_Genome_Reads<\/th>\n      <th>Dedup_Genes_Reads<\/th>\n      <th>Dedup_Genome_Reads<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":15,"scrollX":true,"columnDefs":[{"className":"dt-right","targets":[2,3,4,5,6,7,8]},{"orderable":false,"targets":0}],"order":[],"autoWidth":false,"orderClasses":false,"lengthMenu":[10,15,25,50,100]}},"evals":[],"jsHooks":[]}</script>
+</div>
+<div id="site-calling-qc" class="section level1">
+<h1>Site calling QC</h1>
+<p>Swept over binomial p-value cutoff x methylation-ratio
+(<code>Uncon/Depth</code>) cutoff, with the pipeline’s other two
+defaults held fixed (<code>min_uncon=1</code>,
+<code>min_depth=10</code>), per sample. Motif plots show the top 10
+motifs by count for both the 5-mer (<code>motif_flanking=2</code>, the
+pipeline’s own annotation) and the derived +-1nt 3-mer; each motif keeps
+the same color in every plot.</p>
+<div id="genome-sites" class="section level2">
+<h2>Genome sites</h2>
+<p>Number of called sites across the full cutoff grid:</p>
+<pre class="r"><code>qc_heatmap_plot(sweep_counts(calls_genome), &quot;Genome sites called, round 6&quot;)</code></pre>
+<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-3-1.png" width="864" style="display: block; margin: auto;" /></p>
+<div id="p-0.05-methylation-ratio-5" class="section level3">
+<h3>p &lt; 0.05, methylation ratio &gt;= 5%</h3>
+<pre class="r"><code>motif_section(&quot;0.05&quot;, &quot;0.05&quot;)</code></pre>
+<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-4-1.png" width="768" style="display: block; margin: auto;" /><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-4-2.png" width="768" style="display: block; margin: auto;" /></p>
+</div>
+<div id="p-0.05-methylation-ratio-10" class="section level3">
+<h3>p &lt; 0.05, methylation ratio &gt;= 10%</h3>
+<pre class="r"><code>motif_section(&quot;0.05&quot;, &quot;0.10&quot;)</code></pre>
+<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-5-1.png" width="768" style="display: block; margin: auto;" /><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-5-2.png" width="768" style="display: block; margin: auto;" /></p>
+</div>
+<div id="p-0.05-methylation-ratio-20" class="section level3">
+<h3>p &lt; 0.05, methylation ratio &gt;= 20%</h3>
+<pre class="r"><code>motif_section(&quot;0.05&quot;, &quot;0.20&quot;)</code></pre>
+<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-6-1.png" width="768" style="display: block; margin: auto;" /><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-6-2.png" width="768" style="display: block; margin: auto;" /></p>
+</div>
+<div id="p-0.001-methylation-ratio-5" class="section level3">
+<h3>p &lt; 0.001, methylation ratio &gt;= 5%</h3>
+<pre class="r"><code>motif_section(&quot;0.001&quot;, &quot;0.05&quot;)</code></pre>
+<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-7-1.png" width="768" style="display: block; margin: auto;" /><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-7-2.png" width="768" style="display: block; margin: auto;" /></p>
+</div>
+<div id="p-0.001-methylation-ratio-10" class="section level3">
+<h3>p &lt; 0.001, methylation ratio &gt;= 10%</h3>
+<pre class="r"><code>motif_section(&quot;0.001&quot;, &quot;0.10&quot;)</code></pre>
+<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-8-1.png" width="768" style="display: block; margin: auto;" /><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-8-2.png" width="768" style="display: block; margin: auto;" /></p>
+</div>
+<div id="p-0.001-methylation-ratio-20" class="section level3">
+<h3>p &lt; 0.001, methylation ratio &gt;= 20%</h3>
+<pre class="r"><code>motif_section(&quot;0.001&quot;, &quot;0.20&quot;)</code></pre>
+<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-9-1.png" width="768" style="display: block; margin: auto;" /><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-9-2.png" width="768" style="display: block; margin: auto;" /></p>
+</div>
+</div>
+<div id="genes-rrna-reference-sites" class="section level2">
+<h2>Genes (rRNA reference) sites</h2>
+<p>Secondary reference (rRNA depletion target) – site counts only,
+across the same cutoff grid:</p>
+<pre class="r"><code>qc_heatmap_plot(sweep_counts(calls_genes), &quot;Genes (rRNA) sites called, round 6&quot;)</code></pre>
+<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-10-1.png" width="864" style="display: block; margin: auto;" /></p>
+<div id="sites-along-the-45s-precursor-rrna-18s-5.8s-28s"
+class="section level3">
+<h3>Sites along the 45S precursor rRNA (18S / 5.8S / 28S)</h3>
+<p>Same plot as round 5: every covered position (depth&gt;=10) along the
+concatenated 45S precursor, colored by whether that sample calls it at
+the pipeline’s default cutoffs (green) vs background (grey). The 17
+copies of 5S rRNA in our “genes” reference are excluded (not part of the
+45S precursor). Input table:
+<code>processed_new/round6_JL/rrna_45S_sites.tsv</code>, from
+<code>2.qc/precompute_rrna_sites_persample.py</code> (rerun it after new
+samples finish).</p>
+<pre class="r"><code># built by 2.qc/precompute_rrna_sites_persample.py (R&#39;s arrow can&#39;t read the pipeline&#39;s .arrow files)
+rrna_dt &lt;- fread(file.path(RD, &quot;rrna_45S_sites.tsv&quot;))[sample %in% SAMPLES]
+stopifnot(&quot;rrna_45S_sites.tsv is missing samples; rerun 2.qc/precompute_rrna_sites_persample.py&quot; =
+            setequal(unique(rrna_dt$sample), SAMPLES))
+rrna_dt[, sample := LABEL[sample]]
+rrna_dt[, sample := factor(sample, levels = LABEL[SAMPLES])]
+qc_rrna_lollipop_plot(rrna_dt, &quot;Round 6: m6A sites on the 45S precursor rRNA&quot;) +
+  facet_wrap(~sample, ncol = 3)</code></pre>
+<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-11-1.png" width="1152" style="display: block; margin: auto;" /></p>
+<br>
+<p>
+<button type="button" class="btn btn-default btn-workflowr btn-workflowr-sessioninfo" data-toggle="collapse" data-target="#workflowr-sessioninfo" style="display: block;">
+<span class="glyphicon glyphicon-wrench" aria-hidden="true"></span>
+Session information
+</button>
+</p>
+<div id="workflowr-sessioninfo" class="collapse">
+<pre class="r"><code>sessionInfo()</code></pre>
+<pre><code>R version 4.2.0 (2022-04-22)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: CentOS Linux 7 (Core)
+
+Matrix products: default
+BLAS/LAPACK: /software/openblas-0.3.13-el7-x86_64/lib/libopenblas_haswellp-r0.3.13.so
+
+locale:
+[1] C
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] DT_0.22           kableExtra_1.4.0  knitr_1.39        forcats_0.5.1    
+[5] ggplot2_4.0.3     data.table_1.14.2
+
+loaded via a namespace (and not attached):
+ [1] tidyselect_1.2.0   xfun_0.41          bslib_0.3.1        vctrs_0.6.5       
+ [5] generics_0.1.4     htmltools_0.5.2    viridisLite_0.4.0  yaml_2.3.5        
+ [9] utf8_1.2.2         rlang_1.1.2        R.oo_1.24.0        jquerylib_0.1.4   
+[13] later_1.3.0        pillar_1.9.0       R.utils_2.11.0     glue_1.6.2        
+[17] withr_2.5.0        RColorBrewer_1.1-3 S7_0.2.0           lifecycle_1.0.4   
+[21] stringr_1.5.1      gtable_0.3.6       workflowr_1.7.0    R.methodsS3_1.8.1 
+[25] htmlwidgets_1.5.4  evaluate_0.15      labeling_0.4.2     fastmap_1.1.0     
+[29] crosstalk_1.2.0    httpuv_1.6.5       fansi_1.0.3        highr_0.9         
+[33] Rcpp_1.0.12        promises_1.2.0.1   scales_1.4.0       jsonlite_1.8.0    
+[37] farver_2.1.0       fs_1.5.2           systemfonts_1.0.4  digest_0.6.29     
+[41] stringi_1.7.6      dplyr_1.1.4        rprojroot_2.0.3    grid_4.2.0        
+[45] cli_3.6.1          tools_4.2.0        magrittr_2.0.3     sass_0.4.1        
+[49] tibble_3.2.1       dichromat_2.0-0.1  pkgconfig_2.0.3    xml2_1.3.3        
+[53] rmarkdown_2.25     svglite_2.1.0      rstudioapi_0.13    R6_2.5.1          
+[57] git2r_0.30.1       compiler_4.2.0    </code></pre>
+</div>
+</div>
+</div>
+</div>
+
+
+<!-- Adjust MathJax settings so that all math formulae are shown using
+TeX fonts only; see
+https://docs.mathjax.org/en/latest/web/configuration.html. This will make
+the presentation more consistent at the cost of the webpage sometimes
+taking slightly longer to load. Note that this only works because the
+footer is added to webpages before the MathJax javascript. -->
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    "HTML-CSS": { availableFonts: ["TeX"] }
+  });
+</script>
+
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+<script>
+$(document).ready(function () {
+  window.initializeCodeFolding("hide" === "show");
+});
+</script>
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

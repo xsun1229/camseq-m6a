@@ -1,0 +1,175 @@
+---
+title: "Round 6 spike-in: data quality and background rate"
+author: "XSun"
+date: "2026-12-10"
+output:
+  workflowr::wflow_html:
+    code_folding: hide
+    toc: true
+editor_options:
+  chunk_output_type: console
+---
+
+```{r setup, message=FALSE, warning=FALSE}
+library(data.table)
+library(ggplot2)
+library(DT)
+
+RD  <- "/project/xinhe/xsun/camseq/processed_new/round6_JL"
+REF <- "/project/xinhe/xsun/camseq/data/spikein"
+
+C_BLUE <- "#257de0"
+INK2   <- "#666666"
+theme_page <- theme_minimal(base_size = 11) +
+  theme(panel.grid.minor = element_blank(),
+        panel.grid.major = element_line(colour = "#e7e7e7", linewidth = 0.3),
+        axis.text = element_text(colour = INK2), axis.title = element_text(colour = INK2),
+        plot.title = element_text(size = 11, face = "bold"),
+        plot.subtitle = element_text(size = 9, colour = INK2),
+        legend.position = "top", legend.title = element_blank(),
+        strip.text.y = element_blank())  # condition is already in each row label
+dt_caption <- function(txt) htmltools::tags$caption(
+  style = "caption-side: top; text-align: left; color: black; font-size: 110%;", txt)
+
+summ  <- fread(file.path(RD, "spikein_summary.tsv"))
+cal   <- fread(file.path(RD, "spikein_calibration.tsv"))
+calls <- fread(file.path(RD, "spikein_calls_summary.tsv"))
+grp   <- fread(file.path(REF, "sacseq_spikein_groups.tsv"))
+
+summ[, condition := factor(condition, levels = c("baseline", "stimulated"))]
+summ[, label := sprintf("%s (%s, %s)", sample, donor, condition)]
+summ[, label := factor(label, levels = rev(summ[order(condition, sample), label]))]
+cal <- merge(cal, summ[, .(sample, label, condition)], by = "sample")
+cal[, level := round(100 * expected_m6A_fraction)]
+```
+
+# Summary
+
+* Every round 6 library carries the m6A-SAC-seq spike-in: synthetic RNAs
+  with one A whose m6A level is known (0, 25, 50, 75 or 100%).
+* **Data quality:** in all `r nrow(summ)` samples, the share of reads that
+  keep the A at that position follows the known m6A level
+  (`r cal[level == 0, sprintf("%.1f-%.1f%%", 100 * min(central_ratio_R1), 100 * max(central_ratio_R1))]`
+  at 0%,
+  `r cal[level == 100, sprintf("%.1f-%.1f%%", 100 * min(central_ratio_R1), 100 * max(central_ratio_R1))]`
+  at 100%).
+* **Background rate for p-values:** the share of reads that keep an
+  *unmodified* A, measured on the 0% spike-in:
+  `r sprintf("%.2f-%.2f%%", 100 * min(summ$R1_ratio_m6A000), 100 * max(summ$R1_ratio_m6A000))`
+  across samples. Each sample's own value is the background in its binomial
+  test.
+
+# Spike-in design
+
+From the m6A-SAC-seq protocol (Nature Protocols 2022,
+[doi:10.1038/s41596-022-00765-9](https://www.nature.com/articles/s41596-022-00765-9#Sec15),
+"Spike-in probes and spike-in mix"); JL confirmed round 6 used the same set
+and mix.
+
+* 8 probes of 53 nt, identical except for a 9-nt tag. Each has an A at
+  position 18 between two random bases on each side (`NNANN`).
+* Probes that share a tag can't be told apart by sequence, so the mix
+  behaves as 5 references, each 20% of the mix, with a known m6A level at
+  that A:
+
+```{r}
+knitr::kable(grp[, .(Reference = ref_name, Probes = probes,
+                     `m6A at position 18` = sprintf("%d%%", round(100 * expected_m6A_fraction)))])
+```
+
+* **Processing:** spike-in reads are among the reads the pipeline couldn't
+  map to rRNA or the genome. They were mapped to these 5 references with the
+  pipeline's own tools and settings, deduplicated, and passed through the
+  same read filter. The probes' random bases were not counted as
+  mismatches. Counts use read 1 only. Scripts are in
+  `/project/xinhe/xsun/camseq/3.spikein/`.
+
+# Data quality: known m6A level vs reads that keep the A
+
+```{r fig.height=3.8, fig.width=6}
+ggplot(cal, aes(level, 100 * central_ratio_R1)) +
+  geom_abline(slope = 1, intercept = 0, colour = "#c2c2c2", linetype = "dashed", linewidth = 0.4) +
+  geom_point(aes(shape = condition), colour = C_BLUE, size = 2.2, alpha = 0.7,
+             position = position_jitter(width = 1.2, height = 0, seed = 1)) +
+  scale_shape_manual(values = c(baseline = 16, stimulated = 17)) +
+  scale_x_continuous(breaks = c(0, 25, 50, 75, 100)) +
+  labs(title = "Reads that keep the A, by known m6A level",
+       subtitle = "Each point is one sample; dashed line = observed equals known",
+       x = "Known m6A level (%)", y = "Reads that keep the A (%)") +
+  theme_page
+```
+
+```{r}
+lad <- dcast(cal, sample + label + condition ~ level, value.var = "central_ratio_R1")
+lad <- lad[order(condition, sample)]
+lvls <- c("0", "25", "50", "75", "100")
+for (l in lvls) lad[[l]] <- sprintf("%.1f%%", 100 * lad[[l]])
+setnames(lad, lvls, paste0(lvls, "% m6A"))
+datatable(lad[, c("sample", "condition", paste0(lvls, "% m6A")), with = FALSE],
+          rownames = FALSE, options = list(pageLength = 15, dom = "t"),
+          caption = dt_caption("Reads that keep the A at position 18, per sample and known m6A level"))
+```
+
+* Every sample tracks the known level closely:
+  `r paste(cal[, .(lo = 100 * min(central_ratio_R1 - expected_m6A_fraction), hi = 100 * max(central_ratio_R1 - expected_m6A_fraction)), by = level][order(level), sprintf("%d%%: %+.1f to %+.1f", level, lo, hi)], collapse = "; ")`
+  percentage points from the known level.
+* At 0% the value is the background (an unmodified A that failed to
+  convert). At 100% it is the detection rate (about 97% of m6A is read as
+  A).
+* The spike-in reads in each sample range from
+  `r format(min(summ$R1_fragments), big.mark = ",")` to
+  `r format(max(summ$R1_fragments), big.mark = ",")` fragments, so each
+  point rests on thousands of reads.
+
+# Background rate for the p-values
+
+```{r fig.height=4.6, fig.width=7}
+bg <- merge(cal[level == 0, .(sample, est = central_ratio_R1)],
+            summ[, .(sample, label, condition)], by = "sample")
+ggplot(bg, aes(100 * est, label)) +
+  geom_point(colour = C_BLUE, size = 2.2) +
+  scale_x_continuous(limits = c(0, max(1.2, 100 * max(bg$est))), breaks = seq(0, 2, 0.2),
+                     expand = expansion(mult = c(0, 0.03))) +  # from 0: a zoomed axis exaggerates small differences
+  facet_grid(condition ~ ., scales = "free_y", space = "free_y") +
+  labs(title = "Background rate per sample (0% spike-in)",
+       subtitle = "Share of reads that keep an unmodified A",
+       x = "Background (%)", y = NULL) +
+  theme_page
+```
+
+* The background is the A at position 18 of the 0% spike-in: an unmodified
+  A in a random sequence context, read the same way as genomic sites.
+* **How it is used:** for each site in a sample (depth >= 10), the p-value is
+  the binomial probability of seeing at least that many unconverted reads if
+  the site were unmodified, at that sample's background rate. Sites are
+  called at a 5% false discovery rate (Benjamini-Hochberg across all tested
+  sites of the sample) and methylation >= 5%. A binomial test is used to
+  match the earlier paper.
+
+```{r}
+tab <- merge(summ[, .(sample, donor, condition, R1_ratio_m6A000, R1_n_m6A000, pipeline_Bg)],
+             calls[, .(sample, tested_sites, calls_binom, calls_pipeline)], by = "sample")
+tab <- tab[order(condition, sample), .(
+  Sample = sample, Donor = donor, Condition = condition,
+  `Background (0% spike-in)` = sprintf("%.2f%%", 100 * R1_ratio_m6A000),
+  `Reads behind it` = R1_n_m6A000,
+  `Sites tested` = tested_sites,
+  `Sites called` = calls_binom,
+  `Pipeline Bg (for reference)` = sprintf("%.2f%%", 100 * pipeline_Bg),
+  `Pipeline sites (raw p <= 0.05)` = calls_pipeline)]
+datatable(tab, rownames = FALSE, options = list(pageLength = 15, dom = "t", scrollX = TRUE),
+          caption = dt_caption("Background rate and called sites per sample (genome)"))
+```
+
+* **Pipeline Bg** is the pipeline's own estimate (mean over all genomic As),
+  and **pipeline sites** are its calls at raw p <= 0.05 with no correction for
+  testing millions of sites. Both are shown for reference only.
+
+# Files
+
+* Per sample, `processed_new/round6_JL/<sample>/spikein_calls/sites.tsv.gz`:
+  every called site with its p- and q-value. **The calls described above are
+  `call_binom == true`.**
+* Per round, in `processed_new/round6_JL/`: `spikein_summary.tsv`
+  (background and ladder per sample), `spikein_calibration.tsv` (per
+  reference), `spikein_calls_summary.tsv` (call counts).

@@ -47,8 +47,7 @@ Extraction script:
 directory, not this site's repo).
 
 ```{r setup, message=FALSE, warning=FALSE}
-library(data.table)
-library(ggplot2)
+source("/project/xinhe/xsun/website/camseq-m6a/code/qc_v3_helpers.R")
 library(knitr)
 library(kableExtra)
 library(DT)
@@ -86,6 +85,57 @@ ggplot(summary_dt, aes(x = resolution, y = n_sites, fill = sample)) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +
   theme_classic(base_size = 13)
 ```
+
+# Sequencing coverage at miRNA loci
+
+The called-site counts above are small -- is that a power issue (not enough
+depth to reliably detect real modifications) or something else? Checked by
+looking at the actual depth distribution across every candidate A-site
+inside the 1,858 pre-miRNA hairpin loci (151,867 bp total), not just the
+sites that end up called.
+
+```{r message=FALSE, warning=FALSE, fig.height=8, fig.width=7}
+depth_dt <- fread("/project/xinhe/xsun/camseq/processed_new/round5_JL_merged/report_sites/mirna_hairpin_depth.tsv")
+qc_depth_histogram(depth_dt, "Depth distribution at miRNA hairpin positions, round 5")
+```
+
+This isn't a simple "too shallow, sequence deeper" story. Mean depth is
+actually substantial (56-144x across samples) -- but the *median* is 0-1,
+because a small number of positions carry extreme depth (up to ~76,000
+reads at a single position) while roughly **45-51% of all hairpin positions
+get literally zero reads**. Only the middle bins (10-49 up through 1000+,
+~10% of positions) are the ones genuinely limited by depth in the ordinary
+sense -- more sequencing of the *same* libraries could plausibly push some
+of the 1-9x tier (40-47% of positions) over the reliability threshold, but
+is unlikely to rescue the near-half of positions sitting at true zero
+coverage. That pattern (many at zero, a few extremely deep) points more to
+**uneven capture** of these short hairpin sequences during library prep
+than to a straightforward power/depth problem.
+
+## Comparison: a typical protein-coding gene
+
+Is 151,867 bp of miRNA hairpins unusually poorly covered, or is this just
+what coverage looks like everywhere? As a baseline, the same depth
+distribution was computed across every candidate A-site inside merged
+protein-coding exon regions (Ensembl release 110, 235,096 merged intervals,
+108.8 Mb -- 3.51% of the genome).
+
+```{r message=FALSE, warning=FALSE, fig.height=8, fig.width=7}
+exon_depth_dt <- fread("/project/xinhe/xsun/camseq/processed_new/round5_JL_merged/report_sites/protein_coding_exon_depth.tsv")
+qc_depth_histogram(exon_depth_dt, "Depth distribution at protein-coding exon positions, round 5")
+```
+
+Protein-coding exons are covered noticeably more evenly than miRNA hairpins:
+mean depth is lower (17-25x vs 56-144x, since exons lack the extreme
+single-position outliers seen in hairpins) but the **fraction at true zero
+coverage is about half as large (24-26% vs 45-51%)**, and the **testable
+fraction (depth>=10) is roughly 3x higher (25-28% vs ~9-10%)**. Median depth
+is 2x in exons vs 0-1x in hairpins. In other words, a typical protein-coding
+gene is itself far from fully covered at this sequencing depth, but miRNA
+hairpins are covered *even more unevenly than that already-uneven baseline*
+-- consistent with the earlier conclusion that short hairpin sequences are
+disproportionately affected by uneven capture during library prep, not just
+by the sequencing depth applied to the whole library.
 
 # Stricter cutoff: p<0.001, methylation ratio >=10%
 
