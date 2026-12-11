@@ -33,18 +33,13 @@ LABEL <- setNames(sprintf("%s (%s, %s)", SHEET$sample, SHEET$donor,
 PVALS <- c("0.05", "0.001")
 RATIOS <- c("0.05", "0.10", "0.20")
 
-# Each sample was run as its own pipeline job, so each has its own call table at the
-# pipeline's default cutoffs (u>=1, depth>=10, ratio>=0.05, p<=0.05). Every stricter cutoff
-# below is a subset of it, so no other input is needed.
-read_calls <- function(reftype) {
-  setNames(lapply(SAMPLES, function(s)
-    fread(file.path(RD, s, "report_sites", "filtered", paste0(reftype, ".tsv.gz")),
-          colClasses = list(character = "chrom"))), SAMPLES)
-}
-calls_genome <- read_calls("genome")
-calls_genes <- read_calls("genes")
+# rRNA ("genes") calls: the pipeline's own table per sample (default cutoffs u>=1, depth>=10,
+# ratio>=0.05, p<=0.05); the spike-in p-value step covers the genome only.
+calls_genes <- setNames(lapply(SAMPLES, function(s)
+  fread(file.path(RD, s, "report_sites", "filtered", "genes.tsv.gz"),
+        colClasses = list(character = "chrom"))), SAMPLES)
 
-# sites called per sample x cutoff, in the shape qc_heatmap_plot() expects
+# rRNA sites per sample x raw-p cutoff, in the shape qc_heatmap_plot() expects
 sweep_counts <- function(calls) {
   grid <- CJ(p = PVALS, r = RATIOS, sorted = FALSE)
   out <- rbindlist(lapply(seq_len(nrow(grid)), function(i) {
@@ -59,10 +54,49 @@ sweep_counts <- function(calls) {
   out
 }
 
-# same as qc_motif_table(), but from one table per sample instead of one joint table
-motif_table <- function(calls, r, p, width, top_n = 10) {
+# Genome sites from the spike-in p-value step (3.spikein/spikein_pvalues.py): for every tested
+# site (depth >= 10) a binomial p-value at the sample's PIPELINE background (q_pipeline) and at
+# its SPIKE-IN background (0% spike-in, q_binom), each with Benjamini-Hochberg across all tested
+# sites. sites.tsv.gz is complete for q <= 0.05 and ratio >= 0.05 under both backgrounds, so
+# FDR 5% and 1% are exact; looser FDRs would need that step rerun with a higher --fdr.
+FDRS <- c("0.05", "0.01")
+QCOL <- c(pipeline = "q_pipeline", spikein = "q_binom")
+CALLS_SUMMARY <- fread(file.path(RD, "spikein_calls_summary.tsv"))  # only samples with current results
+local({
+  miss <- setdiff(SAMPLES, CALLS_SUMMARY$sample)
+  if (length(miss)) stop("no current spike-in p-values for: ", paste(miss, collapse = " "),
+                         " (run 3.spikein/run_spikein_pvalues.sbatch)")
+  if (!"calls_pipeline_fdr" %in% names(CALLS_SUMMARY))
+    stop("spikein_calls_summary.tsv has no pipeline-background FDR; rerun 3.spikein/run_spikein_pvalues.sbatch")
+})
+sites <- setNames(lapply(SAMPLES, function(s)
+  fread(file.path(RD, s, "spikein_calls", "sites.tsv.gz"),
+        select = c("motif", "ratio", "q_pipeline", "q_binom"))), SAMPLES)
+
+fdr_pass <- function(s, bg, f, r) {
+  st <- sites[[s]]
+  st[st[[QCOL[[bg]]]] <= as.numeric(f) & st$ratio >= as.numeric(r)]
+}
+
+fdr_counts <- function(bg) {
+  grid <- CJ(f = FDRS, r = RATIOS, sorted = FALSE)
   out <- rbindlist(lapply(SAMPLES, function(s) {
-    sub <- qc_sample_passing(calls[[s]], s, r, p)
+    n <- sapply(seq_len(nrow(grid)), function(i) nrow(fdr_pass(s, bg, grid$f[i], grid$r[i])))
+    # FDR 5% + ratio >= 5% must match the p-value step's own count
+    ref <- CALLS_SUMMARY[sample == s, if (bg == "spikein") calls_binom else calls_pipeline_fdr]
+    stopifnot(n[grid$f == "0.05" & grid$r == "0.05"] == ref)
+    data.table(sample = s, f = grid$f, r = grid$r, n_sites = n)
+  }))
+  out[, cutoff := sprintf("FDR<%s%%\nr>=%s%%", as.numeric(f) * 100, as.numeric(r) * 100)]
+  out[, cutoff := factor(cutoff, levels = unique(cutoff[order(-as.numeric(f), as.numeric(r))]))]
+  out[, sample := factor(LABEL[sample], levels = rev(LABEL[SAMPLES]))]
+  out
+}
+
+# same as qc_motif_table(), but per sample and at a spike-in-background FDR cutoff
+motif_table <- function(f, r, width, top_n = 10) {
+  out <- rbindlist(lapply(SAMPLES, function(s) {
+    sub <- fdr_pass(s, "spikein", f, r)
     if (nrow(sub) == 0) return(NULL)
     data.table(motif = qc_motif_kmer(sub$motif, width))[, .N, by = motif][
       , `:=`(percentage = N / nrow(sub) * 100, sample = s, total_n = nrow(sub))]
@@ -74,10 +108,10 @@ motif_table <- function(calls, r, p, width, top_n = 10) {
   out
 }
 
-motif_section <- function(p, r) {
-  lab <- paste0("p<", p, ", methylation>=", as.numeric(r) * 100, "%")
-  print(qc_motif_plot(motif_table(calls_genome, as.numeric(r), as.numeric(p), 5), title = paste0("5-mer, ", lab)))
-  print(qc_motif_plot(motif_table(calls_genome, as.numeric(r), as.numeric(p), 3), title = paste0("3-mer, ", lab)))
+motif_section <- function(f, r) {
+  lab <- paste0("FDR<", as.numeric(f) * 100, "% (spike-in background), methylation>=", as.numeric(r) * 100, "%")
+  print(qc_motif_plot(motif_table(f, r, 5), title = paste0("5-mer, ", lab)))
+  print(qc_motif_plot(motif_table(f, r, 3), title = paste0("3-mer, ", lab)))
 }
 ```
 
@@ -94,10 +128,10 @@ JLAW*k*+13 come from the same donor.
 
 Each library was run through the pipeline as its own job (rounds 1-5 ran all
 samples of a round in one job), so results are per sample, in
-`processed_new/round6_JL/<sample>/`. The cutoffs below are the pipeline's raw
-p-value cutoffs, kept for comparison with rounds 1-5. For round 6 the main
-call set uses the spike-in background with a multiple-testing correction
-(see the [spike-in page](spikein_round6_JL.html#background-rate-for-the-p-values)).
+`processed_new/round6_JL/<sample>/`. Genome sites below are called with a
+false discovery rate (FDR) cutoff instead of the pipeline's raw p-value; the
+main round 6 call set is FDR < 5% at the spike-in background with methylation
+>= 5% (see the [spike-in page](spikein_round6_JL.html#background-rate-for-the-p-values)).
 
 # MultiQC
 
@@ -118,60 +152,75 @@ DT::datatable(
 
 # Site calling QC
 
-Swept over binomial p-value cutoff x methylation-ratio (`Uncon/Depth`) cutoff,
-with the pipeline's other two defaults held fixed (`min_uncon=1`,
-`min_depth=10`), per sample. Motif plots show the top 10 motifs by count for
-both the 5-mer (`motif_flanking=2`, the pipeline's own annotation) and the
-derived +-1nt 3-mer; each motif keeps the same color in every plot.
+Genome sites are tested per sample with a binomial test (depth >= 10), at two
+background rates:
+
+* **Pipeline background:** the pipeline's own estimate (mean over all genomic As).
+* **Spike-in background:** measured on the 0% spike-in (see the
+  [spike-in page](spikein_round6_JL.html#background-rate-for-the-p-values)).
+
+P-values are corrected for testing millions of sites with Benjamini-Hochberg
+(FDR), then a methylation-ratio (`Uncon/Depth`) cutoff is applied. Motif plots
+use the spike-in background and show the top 10 motifs by count for both the
+5-mer (`motif_flanking=2`, the pipeline's own annotation) and the derived
++-1nt 3-mer; each motif keeps the same color in every plot.
 
 ## Genome sites
 
-Number of called sites across the full cutoff grid:
+Number of called sites across the cutoff grid, for each background.
+**FDR < 5% with methylation >= 5% at the spike-in background is the main
+round 6 call set.**
 
-```{r warning=FALSE, message=FALSE, fig.height=5, fig.width=9}
-qc_heatmap_plot(sweep_counts(calls_genome), "Genome sites called, round 6")
+```{r warning=FALSE, message=FALSE, fig.height=5, fig.width=13}
+hm <- rbind(fdr_counts("pipeline")[, test := "Pipeline background"],
+            fdr_counts("spikein")[, test := "Spike-in background"])
+hm[, test := factor(test, levels = c("Pipeline background", "Spike-in background"))]
+qc_heatmap_plot(hm, "Genome sites called, round 6 (FDR cutoffs)") +
+  facet_grid(. ~ test, scales = "free_x", space = "free_x") +
+  theme(strip.text = element_text(face = "bold"))
 ```
 
-### p < 0.05, methylation ratio >= 5%
+### FDR < 5%, methylation ratio >= 5%
 
 ```{r warning=FALSE, message=FALSE, fig.height=7, fig.width=8}
 motif_section("0.05", "0.05")
 ```
 
-### p < 0.05, methylation ratio >= 10%
+### FDR < 5%, methylation ratio >= 10%
 
 ```{r warning=FALSE, message=FALSE, fig.height=7, fig.width=8}
 motif_section("0.05", "0.10")
 ```
 
-### p < 0.05, methylation ratio >= 20%
+### FDR < 5%, methylation ratio >= 20%
 
 ```{r warning=FALSE, message=FALSE, fig.height=7, fig.width=8}
 motif_section("0.05", "0.20")
 ```
 
-### p < 0.001, methylation ratio >= 5%
+### FDR < 1%, methylation ratio >= 5%
 
 ```{r warning=FALSE, message=FALSE, fig.height=7, fig.width=8}
-motif_section("0.001", "0.05")
+motif_section("0.01", "0.05")
 ```
 
-### p < 0.001, methylation ratio >= 10%
+### FDR < 1%, methylation ratio >= 10%
 
 ```{r warning=FALSE, message=FALSE, fig.height=7, fig.width=8}
-motif_section("0.001", "0.10")
+motif_section("0.01", "0.10")
 ```
 
-### p < 0.001, methylation ratio >= 20%
+### FDR < 1%, methylation ratio >= 20%
 
 ```{r warning=FALSE, message=FALSE, fig.height=7, fig.width=8}
-motif_section("0.001", "0.20")
+motif_section("0.01", "0.20")
 ```
 
 ## Genes (rRNA reference) sites
 
-Secondary reference (rRNA depletion target) -- site counts only, across the
-same cutoff grid:
+Secondary reference (rRNA depletion target) -- site counts only. The spike-in
+p-value step covers the genome only, so these use the pipeline's raw p-value
+cutoffs (pipeline background, no FDR correction), as in rounds 1-5:
 
 ```{r warning=FALSE, message=FALSE, fig.height=5, fig.width=9}
 qc_heatmap_plot(sweep_counts(calls_genes), "Genes (rRNA) sites called, round 6")

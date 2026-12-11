@@ -413,7 +413,7 @@ aria-hidden="true"></span> </a>
 <div class="tab-content">
 <div id="summary" class="tab-pane fade in active">
 <p>
-<strong>Last updated:</strong> 2026-12-10
+<strong>Last updated:</strong> 2026-12-11
 </p>
 <p>
 <strong>Checks:</strong> <span
@@ -451,10 +451,10 @@ changes </a>
 <div id="strongRMarkdownfilestronguncommittedchanges"
 class="panel-collapse collapse">
 <div class="panel-body">
-<p>The R Markdown is untracked by Git. To know which version of the R
-Markdown file created these results, you’ll want to first commit it to
-the Git repo. If you’re still working on the analysis, you can ignore
-this warning. When you’re finished, you can run
+<p>The R Markdown file has unstaged changes. To know which version of
+the R Markdown file created these results, you’ll want to first commit
+it to the Git repo. If you’re still working on the analysis, you can
+ignore this warning. When you’re finished, you can run
 <code>wflow_publish</code> to commit the R Markdown file and build the
 HTML.</p>
 </div>
@@ -573,15 +573,15 @@ code/qc_v3_helpers.R
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomxsun1229camseqm6atree5de6566590bbc14ff7df27e63cf67ff7940e5b05targetblank5de6566a">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomxsun1229camseqm6atree640edf6a9b35738718b29054a8487434f0976d40targetblank640edf6a">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/xsun1229/camseq-m6a/tree/5de6566590bbc14ff7df27e63cf67ff7940e5b05" target="_blank">5de6566</a>
+<a href="https://github.com/xsun1229/camseq-m6a/tree/640edf6a9b35738718b29054a8487434f0976d40" target="_blank">640edf6</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomxsun1229camseqm6atree5de6566590bbc14ff7df27e63cf67ff7940e5b05targetblank5de6566a"
+id="strongRepositoryversionstrongahrefhttpsgithubcomxsun1229camseqm6atree640edf6a9b35738718b29054a8487434f0976d40targetblank640edf6a"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -591,7 +591,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/xsun1229/camseq-m6a/tree/5de6566590bbc14ff7df27e63cf67ff7940e5b05" target="_blank">5de6566</a>.
+<a href="https://github.com/xsun1229/camseq-m6a/tree/640edf6a9b35738718b29054a8487434f0976d40" target="_blank">640edf6</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -608,14 +608,8 @@ were generated:
 Ignored files:
     Ignored:    .Rhistory
 
-Untracked files:
-    Untracked:  analysis/QC_round6_JL_v3.Rmd
-    Untracked:  analysis/spikein_round6_JL.Rmd
-
 Unstaged changes:
-    Modified:   analysis/index.Rmd
-    Modified:   analysis/round5_mirna_sites.Rmd
-    Modified:   code/qc_v3_helpers.R
+    Modified:   analysis/QC_round6_JL_v3.Rmd
 
 </code></pre>
 <p>
@@ -630,10 +624,74 @@ have uncommitted changes.
 <hr>
 </div>
 <div id="versions" class="tab-pane fade">
+
 <p>
-There are no past versions. Publish this analysis with
-<code>wflow_publish()</code> to start tracking its development.
+These are the previous versions of the repository in which changes were
+made to the R Markdown (<code>analysis/QC_round6_JL_v3.Rmd</code>) and
+HTML (<code>docs/QC_round6_JL_v3.html</code>) files. If you’ve
+configured a remote Git repository (see <code>?wflow_git_remote</code>),
+click on the hyperlinks in the table below to view the files as they
+were in that past version.
 </p>
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+File
+</th>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+<th>
+Message
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/xsun1229/camseq-m6a/blob/640edf6a9b35738718b29054a8487434f0976d40/analysis/QC_round6_JL_v3.Rmd" target="_blank">640edf6</a>
+</td>
+<td>
+XSun
+</td>
+<td>
+2026-12-10
+</td>
+<td>
+update
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/xsun1229/camseq-m6a/640edf6a9b35738718b29054a8487434f0976d40/docs/QC_round6_JL_v3.html" target="_blank">640edf6</a>
+</td>
+<td>
+XSun
+</td>
+<td>
+2026-12-10
+</td>
+<td>
+update
+</td>
+</tr>
+</tbody>
+</table>
+</div>
 <hr>
 </div>
 </div>
@@ -659,18 +717,13 @@ LABEL &lt;- setNames(sprintf(&quot;%s (%s, %s)&quot;, SHEET$sample, SHEET$donor,
 PVALS &lt;- c(&quot;0.05&quot;, &quot;0.001&quot;)
 RATIOS &lt;- c(&quot;0.05&quot;, &quot;0.10&quot;, &quot;0.20&quot;)
 
-# Each sample was run as its own pipeline job, so each has its own call table at the
-# pipeline&#39;s default cutoffs (u&gt;=1, depth&gt;=10, ratio&gt;=0.05, p&lt;=0.05). Every stricter cutoff
-# below is a subset of it, so no other input is needed.
-read_calls &lt;- function(reftype) {
-  setNames(lapply(SAMPLES, function(s)
-    fread(file.path(RD, s, &quot;report_sites&quot;, &quot;filtered&quot;, paste0(reftype, &quot;.tsv.gz&quot;)),
-          colClasses = list(character = &quot;chrom&quot;))), SAMPLES)
-}
-calls_genome &lt;- read_calls(&quot;genome&quot;)
-calls_genes &lt;- read_calls(&quot;genes&quot;)
+# rRNA (&quot;genes&quot;) calls: the pipeline&#39;s own table per sample (default cutoffs u&gt;=1, depth&gt;=10,
+# ratio&gt;=0.05, p&lt;=0.05); the spike-in p-value step covers the genome only.
+calls_genes &lt;- setNames(lapply(SAMPLES, function(s)
+  fread(file.path(RD, s, &quot;report_sites&quot;, &quot;filtered&quot;, &quot;genes.tsv.gz&quot;),
+        colClasses = list(character = &quot;chrom&quot;))), SAMPLES)
 
-# sites called per sample x cutoff, in the shape qc_heatmap_plot() expects
+# rRNA sites per sample x raw-p cutoff, in the shape qc_heatmap_plot() expects
 sweep_counts &lt;- function(calls) {
   grid &lt;- CJ(p = PVALS, r = RATIOS, sorted = FALSE)
   out &lt;- rbindlist(lapply(seq_len(nrow(grid)), function(i) {
@@ -685,10 +738,49 @@ sweep_counts &lt;- function(calls) {
   out
 }
 
-# same as qc_motif_table(), but from one table per sample instead of one joint table
-motif_table &lt;- function(calls, r, p, width, top_n = 10) {
+# Genome sites from the spike-in p-value step (3.spikein/spikein_pvalues.py): for every tested
+# site (depth &gt;= 10) a binomial p-value at the sample&#39;s PIPELINE background (q_pipeline) and at
+# its SPIKE-IN background (0% spike-in, q_binom), each with Benjamini-Hochberg across all tested
+# sites. sites.tsv.gz is complete for q &lt;= 0.05 and ratio &gt;= 0.05 under both backgrounds, so
+# FDR 5% and 1% are exact; looser FDRs would need that step rerun with a higher --fdr.
+FDRS &lt;- c(&quot;0.05&quot;, &quot;0.01&quot;)
+QCOL &lt;- c(pipeline = &quot;q_pipeline&quot;, spikein = &quot;q_binom&quot;)
+CALLS_SUMMARY &lt;- fread(file.path(RD, &quot;spikein_calls_summary.tsv&quot;))  # only samples with current results
+local({
+  miss &lt;- setdiff(SAMPLES, CALLS_SUMMARY$sample)
+  if (length(miss)) stop(&quot;no current spike-in p-values for: &quot;, paste(miss, collapse = &quot; &quot;),
+                         &quot; (run 3.spikein/run_spikein_pvalues.sbatch)&quot;)
+  if (!&quot;calls_pipeline_fdr&quot; %in% names(CALLS_SUMMARY))
+    stop(&quot;spikein_calls_summary.tsv has no pipeline-background FDR; rerun 3.spikein/run_spikein_pvalues.sbatch&quot;)
+})
+sites &lt;- setNames(lapply(SAMPLES, function(s)
+  fread(file.path(RD, s, &quot;spikein_calls&quot;, &quot;sites.tsv.gz&quot;),
+        select = c(&quot;motif&quot;, &quot;ratio&quot;, &quot;q_pipeline&quot;, &quot;q_binom&quot;))), SAMPLES)
+
+fdr_pass &lt;- function(s, bg, f, r) {
+  st &lt;- sites[[s]]
+  st[st[[QCOL[[bg]]]] &lt;= as.numeric(f) &amp; st$ratio &gt;= as.numeric(r)]
+}
+
+fdr_counts &lt;- function(bg) {
+  grid &lt;- CJ(f = FDRS, r = RATIOS, sorted = FALSE)
   out &lt;- rbindlist(lapply(SAMPLES, function(s) {
-    sub &lt;- qc_sample_passing(calls[[s]], s, r, p)
+    n &lt;- sapply(seq_len(nrow(grid)), function(i) nrow(fdr_pass(s, bg, grid$f[i], grid$r[i])))
+    # FDR 5% + ratio &gt;= 5% must match the p-value step&#39;s own count
+    ref &lt;- CALLS_SUMMARY[sample == s, if (bg == &quot;spikein&quot;) calls_binom else calls_pipeline_fdr]
+    stopifnot(n[grid$f == &quot;0.05&quot; &amp; grid$r == &quot;0.05&quot;] == ref)
+    data.table(sample = s, f = grid$f, r = grid$r, n_sites = n)
+  }))
+  out[, cutoff := sprintf(&quot;FDR&lt;%s%%\nr&gt;=%s%%&quot;, as.numeric(f) * 100, as.numeric(r) * 100)]
+  out[, cutoff := factor(cutoff, levels = unique(cutoff[order(-as.numeric(f), as.numeric(r))]))]
+  out[, sample := factor(LABEL[sample], levels = rev(LABEL[SAMPLES]))]
+  out
+}
+
+# same as qc_motif_table(), but per sample and at a spike-in-background FDR cutoff
+motif_table &lt;- function(f, r, width, top_n = 10) {
+  out &lt;- rbindlist(lapply(SAMPLES, function(s) {
+    sub &lt;- fdr_pass(s, &quot;spikein&quot;, f, r)
     if (nrow(sub) == 0) return(NULL)
     data.table(motif = qc_motif_kmer(sub$motif, width))[, .N, by = motif][
       , `:=`(percentage = N / nrow(sub) * 100, sample = s, total_n = nrow(sub))]
@@ -700,10 +792,10 @@ motif_table &lt;- function(calls, r, p, width, top_n = 10) {
   out
 }
 
-motif_section &lt;- function(p, r) {
-  lab &lt;- paste0(&quot;p&lt;&quot;, p, &quot;, methylation&gt;=&quot;, as.numeric(r) * 100, &quot;%&quot;)
-  print(qc_motif_plot(motif_table(calls_genome, as.numeric(r), as.numeric(p), 5), title = paste0(&quot;5-mer, &quot;, lab)))
-  print(qc_motif_plot(motif_table(calls_genome, as.numeric(r), as.numeric(p), 3), title = paste0(&quot;3-mer, &quot;, lab)))
+motif_section &lt;- function(f, r) {
+  lab &lt;- paste0(&quot;FDR&lt;&quot;, as.numeric(f) * 100, &quot;% (spike-in background), methylation&gt;=&quot;, as.numeric(r) * 100, &quot;%&quot;)
+  print(qc_motif_plot(motif_table(f, r, 5), title = paste0(&quot;5-mer, &quot;, lab)))
+  print(qc_motif_plot(motif_table(f, r, 3), title = paste0(&quot;3-mer, &quot;, lab)))
 }</code></pre>
 <div id="sample-information" class="section level1">
 <h1>Sample information</h1>
@@ -1089,10 +1181,10 @@ Libraries JLAW<em>k</em> and JLAW<em>k</em>+13 come from the same
 donor.</p>
 <p>Each library was run through the pipeline as its own job (rounds 1-5
 ran all samples of a round in one job), so results are per sample, in
-<code>processed_new/round6_JL/&lt;sample&gt;/</code>. The cutoffs below
-are the pipeline’s raw p-value cutoffs, kept for comparison with rounds
-1-5. For round 6 the main call set uses the spike-in background with a
-multiple-testing correction (see the <a
+<code>processed_new/round6_JL/&lt;sample&gt;/</code>. Genome sites below
+are called with a false discovery rate (FDR) cutoff instead of the
+pipeline’s raw p-value; the main round 6 call set is FDR &lt; 5% at the
+spike-in background with methylation &gt;= 5% (see the <a
 href="spikein_round6_JL.html#background-rate-for-the-p-values">spike-in
 page</a>).</p>
 </div>
@@ -1117,55 +1209,598 @@ report – round 6, v3 pipeline</a></p>
 </div>
 <div id="site-calling-qc" class="section level1">
 <h1>Site calling QC</h1>
-<p>Swept over binomial p-value cutoff x methylation-ratio
-(<code>Uncon/Depth</code>) cutoff, with the pipeline’s other two
-defaults held fixed (<code>min_uncon=1</code>,
-<code>min_depth=10</code>), per sample. Motif plots show the top 10
-motifs by count for both the 5-mer (<code>motif_flanking=2</code>, the
-pipeline’s own annotation) and the derived +-1nt 3-mer; each motif keeps
-the same color in every plot.</p>
+<p>Genome sites are tested per sample with a binomial test (depth &gt;=
+10), at two background rates:</p>
+<ul>
+<li><strong>Pipeline background:</strong> the pipeline’s own estimate
+(mean over all genomic As).</li>
+<li><strong>Spike-in background:</strong> measured on the 0% spike-in
+(see the <a
+href="spikein_round6_JL.html#background-rate-for-the-p-values">spike-in
+page</a>).</li>
+</ul>
+<p>P-values are corrected for testing millions of sites with
+Benjamini-Hochberg (FDR), then a methylation-ratio
+(<code>Uncon/Depth</code>) cutoff is applied. Motif plots use the
+spike-in background and show the top 10 motifs by count for both the
+5-mer (<code>motif_flanking=2</code>, the pipeline’s own annotation) and
+the derived +-1nt 3-mer; each motif keeps the same color in every
+plot.</p>
 <div id="genome-sites" class="section level2">
 <h2>Genome sites</h2>
-<p>Number of called sites across the full cutoff grid:</p>
-<pre class="r"><code>qc_heatmap_plot(sweep_counts(calls_genome), &quot;Genome sites called, round 6&quot;)</code></pre>
-<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-3-1.png" width="864" style="display: block; margin: auto;" /></p>
-<div id="p-0.05-methylation-ratio-5" class="section level3">
-<h3>p &lt; 0.05, methylation ratio &gt;= 5%</h3>
+<p>Number of called sites across the cutoff grid, for each background.
+<strong>FDR &lt; 5% with methylation &gt;= 5% at the spike-in background
+is the main round 6 call set.</strong></p>
+<pre class="r"><code>hm &lt;- rbind(fdr_counts(&quot;pipeline&quot;)[, test := &quot;Pipeline background&quot;],
+            fdr_counts(&quot;spikein&quot;)[, test := &quot;Spike-in background&quot;])
+hm[, test := factor(test, levels = c(&quot;Pipeline background&quot;, &quot;Spike-in background&quot;))]
+qc_heatmap_plot(hm, &quot;Genome sites called, round 6 (FDR cutoffs)&quot;) +
+  facet_grid(. ~ test, scales = &quot;free_x&quot;, space = &quot;free_x&quot;) +
+  theme(strip.text = element_text(face = &quot;bold&quot;))</code></pre>
+<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-3-1.png" width="1248" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-3-1">
+Past versions of unnamed-chunk-3-1.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-3-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/xsun1229/camseq-m6a/blob/640edf6a9b35738718b29054a8487434f0976d40/docs/figure/QC_round6_JL_v3.Rmd/unnamed-chunk-3-1.png" target="_blank">640edf6</a>
+</td>
+<td>
+XSun
+</td>
+<td>
+2026-12-10
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="fdr-5-methylation-ratio-5" class="section level3">
+<h3>FDR &lt; 5%, methylation ratio &gt;= 5%</h3>
 <pre class="r"><code>motif_section(&quot;0.05&quot;, &quot;0.05&quot;)</code></pre>
-<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-4-1.png" width="768" style="display: block; margin: auto;" /><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-4-2.png" width="768" style="display: block; margin: auto;" /></p>
+<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-4-1.png" width="768" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-4-1">
+Past versions of unnamed-chunk-4-1.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-4-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/xsun1229/camseq-m6a/blob/640edf6a9b35738718b29054a8487434f0976d40/docs/figure/QC_round6_JL_v3.Rmd/unnamed-chunk-4-1.png" target="_blank">640edf6</a>
+</td>
+<td>
+XSun
+</td>
+<td>
+2026-12-10
+</td>
+</tr>
+</tbody>
+</table>
 </div>
-<div id="p-0.05-methylation-ratio-10" class="section level3">
-<h3>p &lt; 0.05, methylation ratio &gt;= 10%</h3>
+</div>
+<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-4-2.png" width="768" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-4-2">
+Past versions of unnamed-chunk-4-2.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-4-2" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/xsun1229/camseq-m6a/blob/640edf6a9b35738718b29054a8487434f0976d40/docs/figure/QC_round6_JL_v3.Rmd/unnamed-chunk-4-2.png" target="_blank">640edf6</a>
+</td>
+<td>
+XSun
+</td>
+<td>
+2026-12-10
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="fdr-5-methylation-ratio-10" class="section level3">
+<h3>FDR &lt; 5%, methylation ratio &gt;= 10%</h3>
 <pre class="r"><code>motif_section(&quot;0.05&quot;, &quot;0.10&quot;)</code></pre>
-<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-5-1.png" width="768" style="display: block; margin: auto;" /><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-5-2.png" width="768" style="display: block; margin: auto;" /></p>
+<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-5-1.png" width="768" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-5-1">
+Past versions of unnamed-chunk-5-1.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-5-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/xsun1229/camseq-m6a/blob/640edf6a9b35738718b29054a8487434f0976d40/docs/figure/QC_round6_JL_v3.Rmd/unnamed-chunk-5-1.png" target="_blank">640edf6</a>
+</td>
+<td>
+XSun
+</td>
+<td>
+2026-12-10
+</td>
+</tr>
+</tbody>
+</table>
 </div>
-<div id="p-0.05-methylation-ratio-20" class="section level3">
-<h3>p &lt; 0.05, methylation ratio &gt;= 20%</h3>
+</div>
+<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-5-2.png" width="768" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-5-2">
+Past versions of unnamed-chunk-5-2.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-5-2" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/xsun1229/camseq-m6a/blob/640edf6a9b35738718b29054a8487434f0976d40/docs/figure/QC_round6_JL_v3.Rmd/unnamed-chunk-5-2.png" target="_blank">640edf6</a>
+</td>
+<td>
+XSun
+</td>
+<td>
+2026-12-10
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="fdr-5-methylation-ratio-20" class="section level3">
+<h3>FDR &lt; 5%, methylation ratio &gt;= 20%</h3>
 <pre class="r"><code>motif_section(&quot;0.05&quot;, &quot;0.20&quot;)</code></pre>
-<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-6-1.png" width="768" style="display: block; margin: auto;" /><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-6-2.png" width="768" style="display: block; margin: auto;" /></p>
+<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-6-1.png" width="768" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-6-1">
+Past versions of unnamed-chunk-6-1.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-6-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/xsun1229/camseq-m6a/blob/640edf6a9b35738718b29054a8487434f0976d40/docs/figure/QC_round6_JL_v3.Rmd/unnamed-chunk-6-1.png" target="_blank">640edf6</a>
+</td>
+<td>
+XSun
+</td>
+<td>
+2026-12-10
+</td>
+</tr>
+</tbody>
+</table>
 </div>
-<div id="p-0.001-methylation-ratio-5" class="section level3">
-<h3>p &lt; 0.001, methylation ratio &gt;= 5%</h3>
-<pre class="r"><code>motif_section(&quot;0.001&quot;, &quot;0.05&quot;)</code></pre>
-<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-7-1.png" width="768" style="display: block; margin: auto;" /><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-7-2.png" width="768" style="display: block; margin: auto;" /></p>
 </div>
-<div id="p-0.001-methylation-ratio-10" class="section level3">
-<h3>p &lt; 0.001, methylation ratio &gt;= 10%</h3>
-<pre class="r"><code>motif_section(&quot;0.001&quot;, &quot;0.10&quot;)</code></pre>
-<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-8-1.png" width="768" style="display: block; margin: auto;" /><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-8-2.png" width="768" style="display: block; margin: auto;" /></p>
+<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-6-2.png" width="768" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-6-2">
+Past versions of unnamed-chunk-6-2.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-6-2" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/xsun1229/camseq-m6a/blob/640edf6a9b35738718b29054a8487434f0976d40/docs/figure/QC_round6_JL_v3.Rmd/unnamed-chunk-6-2.png" target="_blank">640edf6</a>
+</td>
+<td>
+XSun
+</td>
+<td>
+2026-12-10
+</td>
+</tr>
+</tbody>
+</table>
 </div>
-<div id="p-0.001-methylation-ratio-20" class="section level3">
-<h3>p &lt; 0.001, methylation ratio &gt;= 20%</h3>
-<pre class="r"><code>motif_section(&quot;0.001&quot;, &quot;0.20&quot;)</code></pre>
-<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-9-1.png" width="768" style="display: block; margin: auto;" /><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-9-2.png" width="768" style="display: block; margin: auto;" /></p>
+</div>
+</div>
+<div id="fdr-1-methylation-ratio-5" class="section level3">
+<h3>FDR &lt; 1%, methylation ratio &gt;= 5%</h3>
+<pre class="r"><code>motif_section(&quot;0.01&quot;, &quot;0.05&quot;)</code></pre>
+<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-7-1.png" width="768" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-7-1">
+Past versions of unnamed-chunk-7-1.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-7-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/xsun1229/camseq-m6a/blob/640edf6a9b35738718b29054a8487434f0976d40/docs/figure/QC_round6_JL_v3.Rmd/unnamed-chunk-7-1.png" target="_blank">640edf6</a>
+</td>
+<td>
+XSun
+</td>
+<td>
+2026-12-10
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-7-2.png" width="768" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-7-2">
+Past versions of unnamed-chunk-7-2.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-7-2" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/xsun1229/camseq-m6a/blob/640edf6a9b35738718b29054a8487434f0976d40/docs/figure/QC_round6_JL_v3.Rmd/unnamed-chunk-7-2.png" target="_blank">640edf6</a>
+</td>
+<td>
+XSun
+</td>
+<td>
+2026-12-10
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="fdr-1-methylation-ratio-10" class="section level3">
+<h3>FDR &lt; 1%, methylation ratio &gt;= 10%</h3>
+<pre class="r"><code>motif_section(&quot;0.01&quot;, &quot;0.10&quot;)</code></pre>
+<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-8-1.png" width="768" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-8-1">
+Past versions of unnamed-chunk-8-1.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-8-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/xsun1229/camseq-m6a/blob/640edf6a9b35738718b29054a8487434f0976d40/docs/figure/QC_round6_JL_v3.Rmd/unnamed-chunk-8-1.png" target="_blank">640edf6</a>
+</td>
+<td>
+XSun
+</td>
+<td>
+2026-12-10
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-8-2.png" width="768" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-8-2">
+Past versions of unnamed-chunk-8-2.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-8-2" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/xsun1229/camseq-m6a/blob/640edf6a9b35738718b29054a8487434f0976d40/docs/figure/QC_round6_JL_v3.Rmd/unnamed-chunk-8-2.png" target="_blank">640edf6</a>
+</td>
+<td>
+XSun
+</td>
+<td>
+2026-12-10
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="fdr-1-methylation-ratio-20" class="section level3">
+<h3>FDR &lt; 1%, methylation ratio &gt;= 20%</h3>
+<pre class="r"><code>motif_section(&quot;0.01&quot;, &quot;0.20&quot;)</code></pre>
+<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-9-1.png" width="768" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-9-1">
+Past versions of unnamed-chunk-9-1.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-9-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/xsun1229/camseq-m6a/blob/640edf6a9b35738718b29054a8487434f0976d40/docs/figure/QC_round6_JL_v3.Rmd/unnamed-chunk-9-1.png" target="_blank">640edf6</a>
+</td>
+<td>
+XSun
+</td>
+<td>
+2026-12-10
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-9-2.png" width="768" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-9-2">
+Past versions of unnamed-chunk-9-2.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-9-2" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/xsun1229/camseq-m6a/blob/640edf6a9b35738718b29054a8487434f0976d40/docs/figure/QC_round6_JL_v3.Rmd/unnamed-chunk-9-2.png" target="_blank">640edf6</a>
+</td>
+<td>
+XSun
+</td>
+<td>
+2026-12-10
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 </div>
 </div>
 <div id="genes-rrna-reference-sites" class="section level2">
 <h2>Genes (rRNA reference) sites</h2>
-<p>Secondary reference (rRNA depletion target) – site counts only,
-across the same cutoff grid:</p>
+<p>Secondary reference (rRNA depletion target) – site counts only. The
+spike-in p-value step covers the genome only, so these use the
+pipeline’s raw p-value cutoffs (pipeline background, no FDR correction),
+as in rounds 1-5:</p>
 <pre class="r"><code>qc_heatmap_plot(sweep_counts(calls_genes), &quot;Genes (rRNA) sites called, round 6&quot;)</code></pre>
 <p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-10-1.png" width="864" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-10-1">
+Past versions of unnamed-chunk-10-1.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-10-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/xsun1229/camseq-m6a/blob/640edf6a9b35738718b29054a8487434f0976d40/docs/figure/QC_round6_JL_v3.Rmd/unnamed-chunk-10-1.png" target="_blank">640edf6</a>
+</td>
+<td>
+XSun
+</td>
+<td>
+2026-12-10
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <div id="sites-along-the-45s-precursor-rrna-18s-5.8s-28s"
 class="section level3">
 <h3>Sites along the 45S precursor rRNA (18S / 5.8S / 28S)</h3>
@@ -1186,6 +1821,43 @@ rrna_dt[, sample := factor(sample, levels = LABEL[SAMPLES])]
 qc_rrna_lollipop_plot(rrna_dt, &quot;Round 6: m6A sites on the 45S precursor rRNA&quot;) +
   facet_wrap(~sample, ncol = 3)</code></pre>
 <p><img src="figure/QC_round6_JL_v3.Rmd/unnamed-chunk-11-1.png" width="1152" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-11-1">
+Past versions of unnamed-chunk-11-1.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-11-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/xsun1229/camseq-m6a/blob/640edf6a9b35738718b29054a8487434f0976d40/docs/figure/QC_round6_JL_v3.Rmd/unnamed-chunk-11-1.png" target="_blank">640edf6</a>
+</td>
+<td>
+XSun
+</td>
+<td>
+2026-12-10
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <br>
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-sessioninfo" data-toggle="collapse" data-target="#workflowr-sessioninfo" style="display: block;">
@@ -1225,9 +1897,9 @@ loaded via a namespace (and not attached):
 [37] farver_2.1.0       fs_1.5.2           systemfonts_1.0.4  digest_0.6.29     
 [41] stringi_1.7.6      dplyr_1.1.4        rprojroot_2.0.3    grid_4.2.0        
 [45] cli_3.6.1          tools_4.2.0        magrittr_2.0.3     sass_0.4.1        
-[49] tibble_3.2.1       dichromat_2.0-0.1  pkgconfig_2.0.3    xml2_1.3.3        
-[53] rmarkdown_2.25     svglite_2.1.0      rstudioapi_0.13    R6_2.5.1          
-[57] git2r_0.30.1       compiler_4.2.0    </code></pre>
+[49] tibble_3.2.1       dichromat_2.0-0.1  whisker_0.4        pkgconfig_2.0.3   
+[53] xml2_1.3.3         rmarkdown_2.25     svglite_2.1.0      rstudioapi_0.13   
+[57] R6_2.5.1           git2r_0.30.1       compiler_4.2.0    </code></pre>
 </div>
 </div>
 </div>
